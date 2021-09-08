@@ -1,7 +1,7 @@
 Welcome to the gms-artic wiki!
 # How to run the pipeline in ngp server
-1. Upload data via sftp or rsync to /gms-storage-aws/TEST/nanopore/<sample_name> or /gms-storage-aws/TEST/illumina/<sample_name>
-2. Data file structure \
+## 1. Upload data via sftp or rsync to /gms-storage-aws/TEST/nanopore/<sample_name> or /gms-storage-aws/TEST/illumina/<sample_name>
+## 2. Data file structure \
 **for nanopore analysis (default is "midnight")**
 ```
     sample_name
