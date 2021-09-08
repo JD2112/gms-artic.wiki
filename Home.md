@@ -1,7 +1,14 @@
 Welcome to the gms-artic wiki!
 # How to run the pipeline in ngp server
-## 1. Upload data via sftp or rsync to /gms-storage-aws/TEST/nanopore/<sample_name> or /gms-storage-aws/TEST/illumina/<sample_name>
-## 2. Data file structure \
+### 1. Upload data via sftp or rsync to 
+```
+/gms-storage-aws/TEST/midnight/<sample_name> or
+/gms-storage-aws/TEST/artic/<sample_name>* or 
+/gms-storage-aws/TEST/illumina/<sample_name>
+
+*needs to change config files. See below
+```
+### 2. Data file structure
 **for nanopore analysis (default is "midnight")**
 ```
     sample_name
@@ -16,7 +23,7 @@ Welcome to the gms-artic wiki!
          |___ fastq/
          |___ meta_data.csv
 ```
-## 3. Manual running of analysis pipeline (or Local computer)\
+### 3. Manual running of analysis pipeline (or Local computer)
 **Run Illumina pipeline**
 ```
 $ nextflow run main.nf -profile singularity,sge \
@@ -44,3 +51,6 @@ $ nextflow run main.nf -profile singularity,sge \
     --sequencing_summary .github/data/nanopore/20200311_1427_X1_FAK72834_a3787181/sequencing_summary_FAK72834_298b7829.txt \
     --outdir nanopore_test
 ```
+
+# How the pipeline works
+![Pipeline scheme](https://github.com/JD2112/gms-artic/blob/master/img/PIPELINE1.png)
