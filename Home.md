@@ -2,7 +2,7 @@ Welcome to the gms-artic wiki!
 # How to run the pipeline in ngp server
 1. Upload data via sftp or rsync to /gms-storage-aws/TEST/nanopore/<sample_name> or /gms-storage-aws/TEST/illumina/<sample_name>
 2. Data file structure \
-## for nanopore analysis (default is "midnight")
+**for nanopore analysis (default is "midnight")**
 ```
     sample_name
          |___ fast5_pass/
@@ -10,25 +10,22 @@ Welcome to the gms-artic wiki!
          |___ sequencing_summary.txt
          |___ meta_data.csv
 ```
-## for illumina analysis
+**for illumina analysis**
 ```
     sample_name     
          |___ fastq/
          |___ meta_data.csv
 ```
-
-3. Manual running of analysis pipeline
-
-## Run Illumina pipeline
+## 3. Manual running of analysis pipeline (or Local computer)\
+**Run Illumina pipeline**
 ```
 $ nextflow run main.nf -profile singularity,sge \
     --illumina --prefix "test_illumina"     \
     --directory .github/data/fastqs/    \
     --outdir illumina_test
 ```
-## Run Nanopore Pipeline
-
-**PLEASE NOTE: Deafult is "midnight" protocol**
+**Run Nanopore Pipeline**
+*PLEASE NOTE: Deafult is "midnight" protocol*
 ```
 $ nextflow run main.nf -profile singularity \
     --nanopolish --prefix "midnight" \
@@ -38,7 +35,7 @@ $ nextflow run main.nf -profile singularity \
     --scheme-directory primer_schemes/midnight/nCoV-2019/V1/ \
     --outdir /home/test/midnight_test -with-report midnight
 ```
-**PLEASE NOTE: To run the artic pipeline, please change the [nanopore.config](https://github.com/genomic-medicine-sweden/gms-artic/blob/master/conf/nanopore.config) 'min_length' (default = 400) and 'max_length' (default = 700)**
+*PLEASE NOTE: To run the artic pipeline, please change the [nanopore.config](https://github.com/genomic-medicine-sweden/gms-artic/blob/master/conf/nanopore.config) 'min_length' (default = 400) and 'max_length' (default = 700)*
 ```
 $ nextflow run main.nf -profile singularity,sge \
     --nanopolish --prefix "test_nanopore" \
