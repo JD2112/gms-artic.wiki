@@ -53,4 +53,4 @@ $ nextflow run main.nf -profile singularity,sge \
 ```
 
 # How the pipeline works
-![Pipeline scheme](https://github.com/JD2112/gms-artic/blob/master/img/PIPELINE1.png)
+![Pipeline scheme](https://github.com/JD2112/gms-artic/blob/master/workflow-image/PIPELINE1.png)
