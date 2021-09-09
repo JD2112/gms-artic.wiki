@@ -14,11 +14,11 @@ ssh xxxxxx@xx.x.gu.se \
 password \
 $
 
-==NOTE: sge process is not supported on the /gms-storage-aws/, so need to run the pipeline locally from /home==
+*NOTE: sge process is not supported on the /gms-storage-aws/, so need to run the pipeline locally from /home*
 --------------
 #### # Things to consider before running the pipeline
-1. Update the Singularity container once in a week
-2. Pangolin version is updating almost every week/twice per week.
+1. Update the Singularity container once in a month.
+2. Pangolin version is updating almost every month/twice per month.
 3. For different nanopore pipelines, need to use different primers;
 primer-schemes are designed as per Nanopore protocol, need to choose the right one, before executing the run, 
 ```--scheme-directory primer_schemes/[artic/midnight/eden]/nCoV-2019/[Version number]/```
@@ -66,3 +66,26 @@ $ nextflow run main.nf -profile singularity,sge \
     --scheme-directory primer_schemes/midnight/nCoV-2019/V1/ \
     --outdir nanopore_test
 ```
+
+
+# Other information
+NOTES 
+
+INSTRUCTIONS TO DATA UPLOADER
+
+Upload SAMPLE_FILES to the SAMPLE_DIRECTORY/ \
+Requires - \
+i. For Illumina: illumina/<SAMPLE_NAME> \
+ii. For Nanopore \
+a. artic: artic/<SAMPLE_NAME> \
+b. midnight: midnight/<SAMPLE_NAME> \
+The result directory will contains $SAMPLE_NAME_Results_$date \
+e.g., SAMPLE_NAME = SRR001 \
+The result directory name: SRR001_Results_2021-07-21 \
+The SAMPLE files will be copied to another DIRECTORY \
+The SAMPLE_FILES will be removed from the SAMPLE_DIRECTORY/ \
+Update Singularity containers 
+
+monthly build new containers \
+check for updates.
+***important info:** to run pipeline after downloading the latest from git, check files permission in bin/ folder.*
