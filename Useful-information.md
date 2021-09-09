@@ -14,9 +14,9 @@ ssh xxxxxx@xx.x.gu.se \
 password \
 $
 
-*NOTE: sge process is not supported on the /gms-storage-aws/, so need to run the pipeline locally from /home*
---------------
-#### # Things to consider before running the pipeline
+**NOTE: sge process is not supported on the /gms-storage-aws/, so need to run the pipeline locally from /home**
+
+##### Things to consider before running the pipeline
 1. Update the Singularity container once in a month.
 2. Pangolin version is updating almost every month/twice per month.
 3. For different nanopore pipelines, need to use different primers;
