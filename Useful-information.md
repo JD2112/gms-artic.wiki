@@ -89,3 +89,9 @@ Update Singularity containers
 monthly build new containers \
 check for updates.
 ***important info:** to run pipeline after downloading the latest from git, check files permission in bin/ folder.*
+
+##### Running autoloader to check new incoming data and metadata file
+```
+./autoloader.py
+```
+*The program will continuously check the folder /gms-storage-aws/TEST/ for addition/deletion of data inside the folder*
